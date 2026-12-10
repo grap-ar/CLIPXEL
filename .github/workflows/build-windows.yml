@@ -1,0 +1,53 @@
+name: Build Windows
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Tag del release al que subir el instalador"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependencias de Python
+        run: |
+          python -m pip install --upgrade pip
+          pip install pyinstaller pywebview pillow numpy opencv-python-headless
+
+      - name: Bajar ffmpeg (build compartida)
+        shell: pwsh
+        run: |
+          Invoke-WebRequest https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-full-shared.7z -OutFile ffmpeg.7z
+          7z x ffmpeg.7z -offtmp | Out-Null
+          Copy-Item (Get-ChildItem -Path fftmp -Recurse -Directory -Filter bin | Select-Object -First 1).FullName\* .
+          Get-ChildItem *.exe, *.dll | Select-Object Name
+
+      - name: Compilar con PyInstaller
+        run: pyinstaller --noconfirm Clipxel.spec
+
+      - name: Armar instalador (Inno Setup)
+        shell: pwsh
+        run: |
+          choco install innosetup -y --no-progress
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" instalador.iss
+
+      - name: Subir al release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release upload "${{ inputs.release_tag }}" installer_output/Clipxel_Setup.exe --repo ${{ github.repository }} --clobber
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Clipxel_Windows
+          path: installer_output/Clipxel_Setup.exe
