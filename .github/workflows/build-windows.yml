@@ -30,7 +30,8 @@ jobs:
         run: |
           Invoke-WebRequest https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-full-shared.7z -OutFile ffmpeg.7z
           7z x ffmpeg.7z -offtmp | Out-Null
-          Copy-Item (Get-ChildItem -Path fftmp -Recurse -Directory -Filter bin | Select-Object -First 1).FullName\* .
+          $bin = (Get-ChildItem -Path fftmp -Recurse -Directory -Filter bin | Select-Object -First 1).FullName
+          Copy-Item -Path (Join-Path $bin "*") -Destination .
           Get-ChildItem *.exe, *.dll | Select-Object Name
 
       - name: Compilar con PyInstaller
