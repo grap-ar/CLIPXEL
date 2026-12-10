@@ -2,9 +2,9 @@
 ; Empaqueta la build de PyInstaller (dist\Clipxel) en un instalador standalone.
 
 #define MyAppName "CLIPXEL Studio"
-#define MyAppVersion "2.4.2"
+#define MyAppVersion "2.4.3"
 #define MyAppExeName "Clipxel.exe"
-#define MyAppPublisher "CLIPXEL"
+#define MyAppPublisher "GRAP"
 
 [Setup]
 AppId={{8F2C9E1A-4B6D-4E1F-9C3A-2D7B5F0A61C4}

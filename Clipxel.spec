@@ -2,12 +2,8 @@
 from PyInstaller.utils.hooks import collect_all
 
 datas = [('web', 'web'), ('assets', 'assets')]
-binaries = [
-    ('ffmpeg.exe', '.'), ('ffprobe.exe', '.'),
-    ('avcodec-63.dll', '.'), ('avdevice-63.dll', '.'), ('avfilter-12.dll', '.'),
-    ('avformat-63.dll', '.'), ('avutil-61.dll', '.'),
-    ('swresample-7.dll', '.'), ('swscale-10.dll', '.'),
-]
+import glob
+binaries = [(f, '.') for f in ['ffmpeg.exe', 'ffprobe.exe'] + sorted(glob.glob('av*.dll') + glob.glob('sw*.dll'))]
 hiddenimports = []
 
 for paquete in ('webview', 'clr_loader', 'pythonnet'):

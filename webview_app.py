@@ -60,9 +60,9 @@ RESOLUCIONES = {
     "720p (1280x720)": (1280, 720),
 }
 
-VERSION_APP = "2.4.2"
-URL_ULTIMA_VERSION = "https://api.github.com/repos/clipxel/clipxel.github.io/releases/latest"
-URL_PAGINA_DESCARGA = "https://clipxel.github.io"
+VERSION_APP = "2.4.3"
+URL_ULTIMA_VERSION = "https://api.github.com/repos/grap-ar/CLIPXEL/releases/latest"
+URL_PAGINA_DESCARGA = "https://clipxel.grap.ar"
 
 
 def _version_a_tupla(texto):
